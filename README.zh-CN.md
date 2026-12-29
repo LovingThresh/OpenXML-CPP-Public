@@ -2,13 +2,29 @@
 
 > **现代 C++23 OpenXML 文档引擎** — 无头运行、单一稳定 C ABI 边界、C++23 Fluent API，以及 Python / Rust / TypeScript-Wasm 原生绑定。
 
+[![PyPI](https://img.shields.io/pypi/v/openxml-cpp.svg?color=7c3aed)](https://pypi.org/project/openxml-cpp/)
+[![CI](https://github.com/LovingThresh/OpenXML-CPP-Public/actions/workflows/single-boundary.yml/badge.svg)](https://github.com/LovingThresh/OpenXML-CPP-Public/actions/workflows/single-boundary.yml)
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-openxml--x.cloud.run-0d9488.svg)](https://openxml-x.cloud.run)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License: AGPL-3.0 / Commercial](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Commercial-blue.svg)](LICENSE)
 [![CMake](https://img.shields.io/badge/CMake-3.25%2B-064F8C.svg)](https://cmake.org/)
 
-**[English](README.md) | [简体中文](README.zh-CN.md)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [在线交互展示与 Agent 一键安装](https://openxml-x.cloud.run)**
 
 ---
+
+## 30 秒上手（Python + AI Agent Skill）
+
+预编译原生 Wheel 自带 C++23 内核且零运行依赖（覆盖 `win_amd64` 静态 CRT 与 `manylinux_2_28_x86_64`，Python 3.10+）：
+
+```bash
+pip install openxml-cpp
+python -m openxml.check
+openxml-skill install --scope user --yes
+```
+
+> PyPI 包名为 `openxml-cpp`，Python 导入名保持 `openxml`。
+> 想让 Claude Code / Codex / Cursor / Antigravity 自动安装与自检？前往 **[openxml-x.cloud.run](https://openxml-x.cloud.run)** 一键复制安装提示词。
 
 ## 简介
 
@@ -81,7 +97,7 @@ OpenXML-CPP 由单一 IDL 契约 [`spec/openxml_v4.idl.yaml`](spec/openxml_v4.id
 | **Core C ABI** | `OpenXML::C` | 稳定的纯 C 接口（`126` 个导出、`201` 项 IDL 操作），内核零 JSON 依赖 |
 | **C++23 Fluent API** | `OpenXML::Fluent` | 纯头文件四层 C++23 封装（[设计备忘](include/openxml/fluent/README.md)）：`Result<T>`、粘性错误 `batch()`、可选 `throwing` 与全量 `201` 项强类型 `exec()`（含 `132` 项命名操作） |
 | **Protocol Adapter**（可选） | `OpenXML::Protocol` / `OpenXML::ProtocolC` | 独立构建的可选 JSON / CBOR / MessagePack 协议编解码器 |
-| **Python 绑定** | [`bindings/python/`](bindings/python/README.md) | 零依赖 Python 3.10+ `ctypes` 绑定 |
+| **Python 绑定** | [`bindings/python/`](bindings/python/README.md) | 零依赖 Python 3.10+ `ctypes` 绑定（`pip install openxml-cpp`，`import openxml`）+ 随包 `openxml-office` AI Agent Skill |
 | **Rust SDK** | [`bindings/rust/`](bindings/rust/README.md) | `openxml-sys` + 安全 RAII `openxml` Cargo 工作区 |
 | **TypeScript / Wasm** | [`bindings/ts_wasm/`](bindings/ts_wasm/README.md) | 单线程 Wasm32 / WASI reactor SDK |
 

@@ -18,7 +18,30 @@ env:
   BUILD_TYPE: Release
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    name: Detect Changed Paths
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: filter
+        run: |
+          if [[ "${{ github.event_name }}" != "pull_request" ]]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$(git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" | grep -vE '\.md$' || true)"
+          if [[ -n "$changed" ]]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   idl-and-schema-gates:
+    needs: [changes]
     runs-on: ubuntu-24.04
     name: IDL, Schema & Boundary Gates
     steps:
@@ -28,13 +51,16 @@ jobs:
           python-version: '3.12'
       - name: Install PyYAML
         run: python -m pip install pyyaml
+      - name: Run policy checks
+        run: python tools/check_policy.py --all
       - name: Generate schema
+        if: needs.changes.outputs.code == 'true'
         run: |
           cd tools
           python -m codegen --data-dir ../data --output-dir ../generated
       - name: Run static gates
+        if: needs.changes.outputs.code == 'true'
         run: |
-          python tools/check_policy.py --all
           python tools/idl_compiler.py --check
           python tests/codegen/test_idl_compiler.py
           python tests/codegen/test_schema_symbols.py
@@ -43,6 +69,8 @@ jobs:
           python tests/conformance/vectors.py
 
   windows-x64-full:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     runs-on: windows-latest
     name: Windows x64 Full (MSVC, Unity)
     steps:
@@ -99,6 +127,8 @@ jobs:
           if-no-files-found: warn
 
   linux-x64-full:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     name: Linux x64 Full (Clang 19, Non-Unity)
     steps:
@@ -142,6 +172,8 @@ jobs:
           if-no-files-found: warn
 
   python-wheel-linux:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-24.04
     container: quay.io/pypa/manylinux_2_28_x86_64
     name: Python Wheel Linux (manylinux_2_28_x86_64)
@@ -173,6 +205,8 @@ jobs:
           if-no-files-found: error
 
   python-wheel-windows:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     runs-on: windows-latest
     name: Python Wheel Windows (x64, static CRT)
     steps:

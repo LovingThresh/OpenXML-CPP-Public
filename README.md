@@ -2,13 +2,29 @@
 
 > **Modern C++23 OpenXML document engine** — headless, single-boundary C ABI, C++23 Fluent API, and native bindings for Python, Rust, and TypeScript/WebAssembly.
 
+[![PyPI](https://img.shields.io/pypi/v/openxml-cpp.svg?color=7c3aed)](https://pypi.org/project/openxml-cpp/)
+[![CI](https://github.com/LovingThresh/OpenXML-CPP-Public/actions/workflows/single-boundary.yml/badge.svg)](https://github.com/LovingThresh/OpenXML-CPP-Public/actions/workflows/single-boundary.yml)
+[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-openxml--x.cloud.run-0d9488.svg)](https://openxml-x.cloud.run)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue.svg)](https://en.cppreference.com/w/cpp/23)
 [![License: AGPL-3.0 / Commercial](https://img.shields.io/badge/License-AGPL--3.0%20%2F%20Commercial-blue.svg)](LICENSE)
 [![CMake](https://img.shields.io/badge/CMake-3.25%2B-064F8C.svg)](https://cmake.org/)
 
-**[English](README.md) | [简体中文](README.zh-CN.md)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [Interactive Showcase & Agent Install](https://openxml-x.cloud.run)**
 
 ---
+
+## Try in 30 Seconds (Python + AI Agent Skill)
+
+Prebuilt native wheels bundle the C++23 engine with zero runtime dependencies (`win_amd64` static CRT and `manylinux_2_28_x86_64`, Python 3.10+):
+
+```bash
+pip install openxml-cpp
+python -m openxml.check
+openxml-skill install --scope user --yes
+```
+
+> The PyPI distribution name is `openxml-cpp`; the Python import package remains `openxml`.
+> Prefer one-click setup with Claude Code, Codex, Cursor, or Antigravity? Copy the agent install prompt on **[openxml-x.cloud.run](https://openxml-x.cloud.run)**.
 
 ## Overview
 
@@ -81,7 +97,7 @@ OpenXML-CPP exposes a single isolated ABI boundary generated from [`spec/openxml
 | **Core C ABI** | `OpenXML::C` | Stable pure-C interface (`126` exports, `201` IDL operations), zero JSON inside the engine |
 | **C++23 Fluent API** | `OpenXML::Fluent` | Header-only four-layer C++23 wrappers ([design notes](include/openxml/fluent/README.md)): `Result<T>`, sticky-error `batch()`, optional `throwing`, and type-checked `exec()` across all `201` operations (`132` named) |
 | **Protocol Adapter** (optional) | `OpenXML::Protocol` / `OpenXML::ProtocolC` | Optional JSON / CBOR / MessagePack codec built separately from the core library |
-| **Python Binding** | [`bindings/python/`](bindings/python/README.md) | Zero-dependency Python 3.10+ `ctypes` package over `OpenXML::C` |
+| **Python Binding** | [`bindings/python/`](bindings/python/README.md) | Zero-dependency Python 3.10+ `ctypes` package over `OpenXML::C` (`pip install openxml-cpp`, `import openxml`) + bundled `openxml-office` AI agent skill |
 | **Rust SDK** | [`bindings/rust/`](bindings/rust/README.md) | `openxml-sys` + safe RAII `openxml` Cargo workspace |
 | **TypeScript / Wasm** | [`bindings/ts_wasm/`](bindings/ts_wasm/README.md) | Single-threaded Wasm32 / WASI reactor SDK |
 
