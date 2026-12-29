@@ -193,7 +193,7 @@ fetch_source expat-2.7.3 https://github.com/libexpat/libexpat/releases/download/
 build_dependency expat-2.7.3 -DEXPAT_SHARED_LIBS=OFF -DEXPAT_BUILD_TOOLS=OFF \
     -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_DOCS=OFF
 
-fetch_source zlib-1.3.1 https://zlib.net/fossils/zlib-1.3.1.tar.gz \
+fetch_source zlib-1.3.1 https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz \
     9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
 build_dependency zlib-1.3.1 -DZLIB_BUILD_EXAMPLES=OFF
 

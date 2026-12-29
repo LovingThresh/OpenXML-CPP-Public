@@ -97,7 +97,7 @@ if [[ $arch == wasm32 ]]; then
     options+=("-DFAST_FLOAT_INCLUDE_DIR=$work/fast_float-8.0.2/include")
     embuilder build zlib
 else
-    fetch_source zlib-1.3.1 https://zlib.net/fossils/zlib-1.3.1.tar.gz \
+    fetch_source zlib-1.3.1 https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz \
         9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
     build_dependency zlib-1.3.1 -DZLIB_BUILD_EXAMPLES=OFF
 fi
