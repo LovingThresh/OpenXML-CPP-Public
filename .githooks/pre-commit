@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+blocked_patterns=(
+  '.idea/workspace.xml'
+  '.idea/editor.xml'
+  'cmake/vcpkg-overlays/'
+)
+blocked_basenames=(
+  'test_*.docx'
+  'test_*.xlsx'
+  'test_*.pptx'
+  '*.env'
+  '.env'
+  '*.ttf'
+  '*.otf'
+)
+
+violations=()
+while IFS= read -r -d '' f; do
+  for pat in "${blocked_patterns[@]}"; do
+    if [[ $f == "$pat" || $f == "$pat"* ]]; then
+      violations+=("$f")
+    fi
+  done
+  if [[ $f == generated/*.hpp || $f == generated/*.cpp || $f == generated/*/*.hpp || $f == generated/*/*.cpp ]]; then
+    violations+=("$f (generated source)")
+  fi
+  base=$(basename "$f")
+  for pat in "${blocked_basenames[@]}"; do
+    # shellcheck disable=SC2053
+    if [[ $base == $pat ]]; then
+      violations+=("$f")
+    fi
+  done
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ ${#violations[@]} -gt 0 ]; then
+  echo "pre-commit: 拦截禁止提交的文件:" >&2
+  printf '  %s\n' "${violations[@]}" >&2
+  echo "修复方法: git reset HEAD -- <files>（仅提交 tools/、spec/ 与 generated/CMakeLists.txt）" >&2
+  exit 1
+fi
+
+python tools/check_policy.py --staged --fast

@@ -1,0 +1,99 @@
+name: Publish PyPI (openxml-cpp)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and verify wheels without uploading to PyPI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux-x86_64:
+    runs-on: ubuntu-24.04
+    container: quay.io/pypa/manylinux_2_28_x86_64
+    name: Build Linux x86_64 Wheel (manylinux_2_28)
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build tools
+        run: |
+          command -v xz >/dev/null || dnf install -y xz
+          export PATH="/opt/python/cp312-cp312/bin:${PATH}"
+          echo "/opt/python/cp312-cp312/bin" >> "${GITHUB_PATH}"
+          /opt/python/cp312-cp312/bin/python -m pip install --upgrade pip \
+            pyyaml "setuptools>=77.0.3" wheel "cmake>=3.25,<4" ninja auditwheel pytest
+      - name: Build manylinux wheel
+        run: |
+          bash tools/wheel/build_native_linux_wheel.sh \
+            --plat manylinux_2_28_x86_64 \
+            --python /opt/python/cp312-cp312/bin/python \
+            --output-dir dist
+      - name: Verify manylinux wheel
+        run: |
+          /opt/python/cp312-cp312/bin/python -B tools/wheel/verify_native_linux_wheel.py \
+            dist/openxml_cpp-*.whl \
+            --expected-tag py3-none-manylinux_2_28_x86_64 \
+            --max-glibc 2.28
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-linux-x86_64
+          path: dist/*.whl
+          if-no-files-found: error
+
+  build-windows-x64:
+    runs-on: windows-latest
+    name: Build Windows x64 Wheel (static CRT)
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgJsonGlob: 'vcpkg.json'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install build tools
+        run: python -m pip install --upgrade pip pyyaml "setuptools>=77.0.3" wheel pytest
+      - name: Build and verify Windows wheel
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          pwsh -File tools/wheel/build_native_windows_wheel.ps1 `
+            -OutputDir dist `
+            -BuildDir build-wheel-win64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-windows-x64
+          path: dist/*.whl
+          if-no-files-found: error
+
+  publish-pypi:
+    needs: [build-linux-x86_64, build-windows-x64]
+    if: ${{ github.event_name == 'release' || !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    name: Publish openxml-cpp to PyPI (OIDC)
+    environment:
+      name: pypi
+      url: https://pypi.org/p/openxml-cpp
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: wheel-*
+          path: dist
+          merge-multiple: true
+      - name: Print wheel checksums
+        run: |
+          ls -la dist
+          sha256sum dist/*.whl
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

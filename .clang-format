@@ -1,0 +1,61 @@
+# ==============================================================================
+# OpenXML-CPP clang-format 配置
+# ==============================================================================
+# 基于 OpenXML-CPP-Vision.md 第 4.2 节
+# ==============================================================================
+
+---
+Language: Cpp
+BasedOnStyle: Google
+
+# 缩进
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+IndentCaseLabels: false
+NamespaceIndentation: None
+
+# 换行
+ColumnLimit: 120
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# 对齐
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignOperands: true
+AlignTrailingComments: true
+
+# 空格
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInAngles: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+
+# 包含
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<[a-z_]+>'      # 标准库
+    Priority: 1
+  - Regex: '^<.*\.h>'         # C 头文件
+    Priority: 2
+  - Regex: '^<.*>'            # 第三方库
+    Priority: 3
+  - Regex: '^"openxml/'       # 项目头文件
+    Priority: 4
+  - Regex: '.*'               # 其他
+    Priority: 5
+
+# 指针和引用
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# 其他
+SortIncludes: true
+SortUsingDeclarations: true
+---

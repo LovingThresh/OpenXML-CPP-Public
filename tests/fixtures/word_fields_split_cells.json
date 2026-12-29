@@ -1,0 +1,42 @@
+{
+  "para_ids": {
+    "clause_a": "10000001",
+    "clause_b": "10000002",
+    "suffix_chain": "10000003",
+    "trailing_heading": "10000004",
+    "simple_and_broken": "10000005",
+    "bilingual_split": "10000006",
+    "break_in_field": "10000007",
+    "table_id": "T8",
+    "cell_sole_header": "T8:r0c0:p0",
+    "cell_multi_first": "T8:r0c1:p0",
+    "cell_multi_second": "T8:r0c1:p1",
+    "cell_numbered_ref": "T8:r1c0:p0",
+    "cell_sole_footer": "T8:r1c1:p0"
+  },
+  "expected_counts": {
+    "total_fields": 12,
+    "suffix_chain_fields": 3,
+    "bilingual_paragraph_fields": 2,
+    "cell_numbered_ref_fields": 1,
+    "complex_fldchar_begin": 11,
+    "complex_fldchar_end": 11,
+    "simple_fields": 1,
+    "bookmarks": [
+      "_RefClauseA",
+      "_RefSub1",
+      "_RefSub2",
+      "_RefSub3",
+      "_RefClauseB",
+      "bmBilingual"
+    ],
+    "comment_ids": [
+      "0"
+    ]
+  },
+  "expected_validation": {
+    "missing_bookmark_count": 1,
+    "empty_cached_result_count": 1,
+    "stale_label_when_checked": 2
+  }
+}

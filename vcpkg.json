@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "openxml-cpp",
+  "version": "0.4.2",
+  "description": "Native C++23 engine for OpenXML document creation, editing, and validation",
+  "homepage": "https://github.com/LovingThresh/OpenXML-CPP-Public",
+  "license": "AGPL-3.0-or-later OR LicenseRef-OpenXML-CPP-Commercial",
+  "supports": "windows | linux | osx",
+  "builtin-baseline": "eb96c94bb4cfe8f1c53f8513b6970615c8939af9",
+  "dependencies": [
+    "pugixml",
+    "expat",
+    "zlib"
+  ]
+}

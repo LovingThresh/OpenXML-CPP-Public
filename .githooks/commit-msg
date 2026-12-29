@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+python - "$1" <<'PY'
+from pathlib import Path
+import re, sys
+
+msg_path = Path(sys.argv[1])
+lines = [l.rstrip("\r") for l in msg_path.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith("#")]
+while lines and not lines[0].strip():
+    lines.pop(0)
+if not lines:
+    print("[POLICY] commit-msg: 提交说明为空\n  -> 示例: feat(deck): add AV media embedding", file=sys.stderr)
+    raise SystemExit(1)
+subj = lines[0]
+if subj.startswith(("Merge ", "Revert ")):
+    raise SystemExit(0)
+pat = re.compile(r"^(feat|fix|refactor|perf|test|docs|build|ci|chore|style)\([a-z0-9._-]+\): [a-z0-9].*[^.]$")
+bad_id = re.compile(r"(?:OX4-\d+|RM-CPP-\d+|RM-RENDER-\d+|\bWave\d+\b|\bTower\d+\b)")
+errs = 0
+if len(subj) > 72 or not pat.match(subj):
+    print(f"[POLICY] commit-msg: 标题不符合 Conventional Commits (<=72 字符、小写、无末尾句号): {subj}\n  -> 示例: fix(sheet): preserve cached values on unsupported formulas", file=sys.stderr)
+    errs += 1
+for idx, line in enumerate(lines, 1):
+    m = bad_id.search(line)
+    if m:
+        print(f"[POLICY] commit-msg:{idx}: 禁止包含工单/波次编号 '{m.group(0)}'\n  -> 修复: 移除编号，仅描述领域行为。", file=sys.stderr)
+        errs += 1
+raise SystemExit(int(errs > 0))
+PY

@@ -1,0 +1,19 @@
+[package]
+name = "openxml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license-file = "LICENSE"
+description = "Safe idiomatic Rust SDK for OpenXML-CPP (C ABI v4)"
+include = [
+    "Cargo.toml",
+    "src/**",
+    "tests/**",
+    "LICENSE",
+    "LICENSE-AGPL-3.0",
+]
+
+[dependencies]
+openxml-sys = { version = "0.4.2", path = "../openxml-sys" }

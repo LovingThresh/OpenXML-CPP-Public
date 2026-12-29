@@ -1,0 +1,46 @@
+name: Feature Request / 功能建议
+description: Propose a new capability, API improvement, or IDL operation / 提出新能力、接口改进或操作提案
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area / 目标范围
+      options:
+        - Word (.docx)
+        - Excel (.xlsx)
+        - PowerPoint (.pptx)
+        - Core C ABI / Runtime / IDL
+        - C++23 Fluent
+        - Protocol Adapter
+        - Python / Rust / TypeScript-Wasm Binding
+        - Tooling / Docs / Build
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / 使用场景与痛点
+      description: What workflow or problem are you trying to solve? Why don't existing operations cover it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望方案
+      description: Describe the expected behavior, target language binding(s), and any edge cases (rollback, validation, streaming).
+    validations:
+      required: true
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Willing to Contribute? / 是否愿意参与贡献？
+      options:
+        - Yes, I can submit a PR after design alignment
+        - Maybe, with guidance
+        - Not right now (feature request only)
+    validations:
+      required: false

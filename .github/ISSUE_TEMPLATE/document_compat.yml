@@ -1,0 +1,82 @@
+name: Document Compatibility / 文档兼容性问题
+description: Report a .docx / .xlsx / .pptx file that fails to open, loses fidelity, or triggers repair warnings / 报告特定文档打开失败、失真或修复提示
+labels: ["compat"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help us improve real-world OOXML compatibility! Please strip any private content before attaching a sample.
+        帮助我们持续提升真实文档兼容性！附加样本前请先脱敏移除隐私内容。
+
+        > **Do not upload confidential documents, customer data, or commercial fonts.**
+        > **请勿上传涉密文档、客户数据或受版权限制的商业字体。**
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Document Format / 文档格式
+      options:
+        - Word (.docx)
+        - Excel (.xlsx)
+        - PowerPoint (.pptx)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: producer
+    attributes:
+      label: Document Producer / 文件生成来源
+      options:
+        - Microsoft Office (Desktop)
+        - Microsoft 365 (Web)
+        - WPS Office
+        - LibreOffice
+        - Google Docs / Sheets / Slides
+        - Other Library (please specify below)
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Symptom / 问题现象
+      options:
+        - Open / parse failure
+        - Formatting or content loss on save
+        - Office / LibreOffice repair warning after save
+        - False validation error
+        - Formula / chart / table mismatch
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Version & Platform / 版本与平台
+      placeholder: e.g. 0.4.2 / Windows 11 x64 / Python 3.12
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & Producer Version / 详细说明与来源版本
+      description: Describe the operation performed, observed diff/error, and producer version (if known).
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Sanitized Sample / 最小脱敏样本说明
+      description: Attach the minimal sanitized file here (or describe how to construct it programmatically). Note that untouched parts should reproduce cleanly.
+
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Privacy & Copyright Confirmation / 隐私与版权确认
+      options:
+        - label: I confirm any attached file is sanitized, contains no confidential/personal data, and includes no commercial fonts. / 我确认附件已脱敏，不含涉密/个人数据及商业字体。
+          required: true

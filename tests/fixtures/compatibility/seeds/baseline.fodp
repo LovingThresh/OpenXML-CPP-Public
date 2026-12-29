@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0"
+xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.presentation">
+<office:styles/><office:automatic-styles><style:page-layout style:name="pm"><style:page-layout-properties fo:page-width="25.4cm" fo:page-height="14.288cm" style:print-orientation="landscape"/></style:page-layout>
+<style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="26pt" fo:font-weight="bold" fo:color="#17406D"/></style:style>
+<style:style style:name="Body" style:family="paragraph"><style:text-properties fo:font-size="18pt"/></style:style></office:automatic-styles>
+<office:master-styles><style:master-page style:name="Default" style:page-layout-name="pm"/></office:master-styles><office:body><office:presentation><draw:page draw:name="Overview" draw:master-page-name="Default">
+<draw:frame svg:x="1.5cm" svg:y="1.1cm" svg:width="22cm" svg:height="2cm"><draw:text-box><text:p text:style-name="Title">Overview</text:p></draw:text-box></draw:frame>
+<draw:frame svg:x="1.5cm" svg:y="4cm" svg:width="22cm" svg:height="4cm"><draw:text-box><text:p text:style-name="Body">Presentation compatibility baseline</text:p><text:p text:style-name="Body">Independent office producer, headless SDK edits.</text:p></draw:text-box></draw:frame>
+</draw:page><draw:page draw:name="Second slide" draw:master-page-name="Default">
+<draw:frame svg:x="1.5cm" svg:y="1.1cm" svg:width="22cm" svg:height="2cm"><draw:text-box><text:p text:style-name="Title">Second slide</text:p></draw:text-box></draw:frame>
+<draw:frame svg:x="1.5cm" svg:y="4cm" svg:width="22cm" svg:height="4cm"><draw:text-box><text:p text:style-name="Body">Preserve text boxes and slide order</text:p><text:p text:style-name="Body">Independent office producer, headless SDK edits.</text:p></draw:text-box></draw:frame>
+</draw:page></office:presentation></office:body></office:document>

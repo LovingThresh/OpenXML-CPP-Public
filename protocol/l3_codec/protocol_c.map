@@ -1,0 +1,10 @@
+{
+    global:
+        openxml_protocol_catalog;
+        openxml_protocol_validate;
+        openxml_protocol_execute_encoded;
+        openxml_protocol_transcode;
+        openxml_protocol_free;
+    local:
+        *;
+};

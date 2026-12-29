@@ -1,0 +1,60 @@
+{
+  "slide_size": {
+    "width_emu": 12192000,
+    "height_emu": 6858000,
+    "preset": "widescreen_16x9"
+  },
+  "masters_count": 2,
+  "layouts_count": 3,
+  "real_layout_ids": [
+    2147483649,
+    2147483650,
+    2147483660
+  ],
+  "slide_layout_uris": [
+    "/ppt/slideLayouts/slideLayout1.xml",
+    "/ppt/slideLayouts/slideLayout2.xml",
+    "/ppt/slideLayouts/slideLayout3.xml"
+  ],
+  "callout_shape_id": 3,
+  "nested_leaf_id": 12,
+  "nested_leaf_world_bounds": {
+    "x": 1600000,
+    "y": 1200000,
+    "w": 1200000,
+    "h": 600000
+  },
+  "table_shape_id": 20,
+  "chart_shape_id": 30,
+  "connector_shape_id": 42,
+  "picture_shape_id": 43,
+  "picture_crop": {
+    "left_pct": 10000,
+    "top_pct": 20000,
+    "right_pct": 15000,
+    "bottom_pct": 5000
+  },
+  "chart_categories": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "chart_series": [
+    {
+      "name": "Revenue",
+      "values": [
+        100.5,
+        120.0,
+        145.5
+      ]
+    },
+    {
+      "name": "Cost",
+      "values": [
+        60.0,
+        70.0,
+        80.5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openxml-cpp"
+version = "0.4.2"
+description = "Native Python bindings over the OpenXML-CPP single-boundary C ABI v4 (with optional L3 protocol adapter)."
+readme = "README.md"
+license = "AGPL-3.0-or-later OR LicenseRef-OpenXML-CPP-Commercial"
+license-files = ["LICENSE", "LICENSE-AGPL-3.0", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/LovingThresh/OpenXML-CPP-Public"
+Repository = "https://github.com/LovingThresh/OpenXML-CPP-Public"
+Issues = "https://github.com/LovingThresh/OpenXML-CPP-Public/issues"
+Changelog = "https://github.com/LovingThresh/OpenXML-CPP-Public/blob/main/CHANGELOG.md"
+
+[project.scripts]
+openxml = "openxml.cli:main"
+openxml-check = "openxml.check:main"
+openxml-compose = "openxml.compose:main"
+openxml-skill = "openxml.skill:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openxml*"]
+
+[tool.setuptools.package-data]
+openxml = ["py.typed", "*.pyi", "_native/*", "_skills/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

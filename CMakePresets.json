@@ -1,0 +1,53 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "dev",
+      "displayName": "Shared single-boundary engine with protocol and tests",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "OPENXML_BUILD_SHARED": true,
+        "OPENXML_BUILD_PROTOCOL": true,
+        "OPENXML_UNITY_BUILD": true,
+        "OPENXML_BUILD_TESTS": true
+      }
+    },
+    {
+      "name": "release",
+      "inherits": "dev",
+      "displayName": "Release shared engine with protocol and tests",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "static",
+      "inherits": "dev",
+      "displayName": "Release static engine with tests",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "OPENXML_BUILD_SHARED": false,
+        "OPENXML_BUILD_PROTOCOL": false
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "static", "configurePreset": "static" }
+  ],
+  "testPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error" }
+    },
+    { "name": "release", "inherits": "dev", "configurePreset": "release" },
+    { "name": "static", "inherits": "dev", "configurePreset": "static" }
+  ]
+}

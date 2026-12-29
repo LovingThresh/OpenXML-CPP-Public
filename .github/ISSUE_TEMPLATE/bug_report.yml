@@ -1,0 +1,83 @@
+name: Bug Report / 缺陷反馈
+description: Report a crash, incorrect behavior, error code, or build failure / 报告崩溃、行为异常、错误码或构建失败
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **OpenXML-CPP**! Please fill out the fields below so we can reproduce the issue quickly.
+        感谢反馈！请尽量提供以下信息以便快速复现和定位。
+
+        > **Do not upload confidential documents, customer data, or commercial fonts.**
+        > **请勿上传包含涉密信息、客户隐私数据或商业字体的真实文档。**
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Layer / 受影响层级
+      options:
+        - Core C ABI (OpenXML::C)
+        - C++23 Fluent (OpenXML::Fluent)
+        - Protocol Adapter (OpenXML::Protocol)
+        - Python binding (bindings/python)
+        - Rust SDK (bindings/rust)
+        - TypeScript / WebAssembly (bindings/ts_wasm)
+        - Build / Packaging / Codegen
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Document Format / 文档格式
+      options:
+        - Word (.docx)
+        - Excel (.xlsx)
+        - PowerPoint (.pptx)
+        - Flat OPC
+        - N/A
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      description: OS, architecture, compiler/runtime version, commit SHA or package version (e.g. `python -m openxml.check --json`).
+      placeholder: |
+        - OS / Arch: Windows 11 x64 / Ubuntu 24.04 x86_64
+        - Commit or Version: 0.4.2 / <sha>
+        - Compiler / Runtime: MSVC 19.50 / GCC 14 / Python 3.12 / Rust 1.82 / Node 24
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际行为
+      description: Include any structured error code or message returned by the engine.
+      placeholder: |
+        Expected:
+        Actual (including error code/message):
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction / 最小复现步骤
+      description: Provide minimal code, CLI command, or test case that reproduces the issue.
+      render: text
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Privacy & Safety Confirmation / 隐私与安全确认
+      options:
+        - label: I confirm this report and any attached sample contain no confidential data, personal information, or licensed commercial fonts. / 我确认本报告及附件不含涉密/个人隐私数据或受版权限制的商业字体。
+          required: true
+        - label: This is NOT an undisclosed security vulnerability (use the Security tab for private reporting). / 这不是未公开的安全漏洞（安全漏洞请走 Security 私密通道）。
+          required: true

@@ -1,0 +1,240 @@
+# ==============================================================================
+# OpenXML-CPP .gitignore
+# ==============================================================================
+
+# ============================================================================
+# Build directories
+# ============================================================================
+build/
+/build-*/
+# Local SDK consumer validation/build outputs
+build-sdk-consumer/
+build-sdk-consumer-*/
+sdk-prefix/
+cmake-build-*/
+out/
+bin/
+lib/
+
+# ============================================================================
+# CMake
+# ============================================================================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+compile_commands.json
+*.cmake
+!CMakeLists.txt
+!cmake/*.cmake
+
+# ============================================================================
+# vcpkg
+# ============================================================================
+vcpkg_installed/
+.vcpkg-root
+
+# ============================================================================
+# IDE - Visual Studio
+# ============================================================================
+.vs/
+CMakeSettings.json
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+
+# ============================================================================
+# IDE - CLion / JetBrains
+# ============================================================================
+.idea/
+*.iml
+*.iws
+cmake-build-*/
+
+# ============================================================================
+# IDE - Visual Studio Code
+# ============================================================================
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ============================================================================
+# Compiler outputs
+# ============================================================================
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.lib
+*.a
+*.so
+*.dylib
+*.dll
+*.exp
+*.pdb
+*.ilk
+
+# ============================================================================
+# Test outputs
+# ============================================================================
+Testing/
+test_results/
+capi_smoke_edits.docx
+# Test-fixture docx/xlsx/pptx written to the CWD by legacy test binaries
+# (the fixtures now write to temp dirs, but stale binaries still emit these).
+test_*.docx
+test_*.xlsx
+test_*.pptx
+*.gcov
+*.gcda
+*.gcno
+coverage/
+*.profdata
+*.profraw
+
+# ============================================================================
+# Documentation
+# ============================================================================
+docs/api/html/
+docs/api/latex/
+docs/api/xml/
+Doxyfile.bak
+site/
+build-docs/
+
+# ============================================================================
+# Generated code (exclude all source files, keep build config)
+# ============================================================================
+generated/**/*.hpp
+generated/**/*.cpp
+!generated/CMakeLists.txt
+/generated/.codegen.sha256
+/generated/gen_src/SchemaSources.cmake
+
+# ============================================================================
+# Temporary files
+# ============================================================================
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================================================
+# Package managers
+# ============================================================================
+conan.lock
+uv.lock
+conanbuildinfo.*
+conaninfo.txt
+
+# ============================================================================
+# Static analysis
+# ============================================================================
+*.plist
+scan-build-*/
+
+# ============================================================================
+# Benchmarks
+# ============================================================================
+benchmark_results/
+*.csv
+*.json
+
+!/data/*.json
+!/data/**/*.json
+!vcpkg.json
+!/CMakePresets.json
+!tests/fixtures/compatibility/manifest.json
+!tests/fixtures/*.json
+
+# ============================================================================
+# Logs
+# ============================================================================
+*.log
+
+# ============================================================================
+# User-specific files
+# ============================================================================
+.user
+.project
+.cproject
+.settings/
+
+# ============================================================================
+# Python cache
+# ============================================================================
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ============================================================================
+# IDE specific
+# ============================================================================
+.clangd
+# ============================================================================
+# Test / E2E runtime artifacts (regenerated by ctest, not source)
+# ============================================================================
+agent_e2e_output/
+
+# ============================================================================
+# Secrets — API keys / model names must NEVER be committed
+# ============================================================================
+.env
+*.env
+.env.local
+
+# ============================================================================
+# Reference materials (school regulations, templates) — NOT source, NOT committed
+# ============================================================================
+docs/reference/
+
+# Python packaging
+dist/
+unpacked/
+*.egg-info/
+.pytest_cache/
+
+# Local overlays, installs, and AI assistant configs
+/cmake/vcpkg-overlays/
+/install-prefix/
+/install-v4/
+/.agents/
+/.claude/
+/.codex/
+
+# TypeScript SDK
+node_modules/
+bindings/ts_wasm/*.tgz
+!bindings/ts_wasm/package.json
+!bindings/ts_wasm/package-lock.json
+!bindings/ts_wasm/tsconfig.json
+!bindings/ts_wasm/test/tsconfig.json
+!bindings/ts_wasm/test/tsconfig.hosts.json
+bindings/ts_wasm/test-dist/
+
+# Rust SDK
+bindings/rust/target/
+bindings/rust/Cargo.lock
+
+!tests/abi/generated/*.json
+!tests/conformance/**/*.json
+!tests/conformance/*.json
+!protocol/l3_codec/generated/*.cpp
+!engine/c_api/generated/*.def
+!engine/c_api/generated/*.map
+!engine/c_api/generated/*.inc
+!tests/abi/generated/*.inc

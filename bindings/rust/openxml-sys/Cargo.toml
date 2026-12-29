@@ -1,0 +1,19 @@
+[package]
+name = "openxml-sys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license-file = "LICENSE"
+description = "Raw C ABI v4 FFI bindings for OpenXML-CPP"
+links = "openxml"
+include = [
+    "Cargo.toml",
+    "build.rs",
+    "src/**",
+    "LICENSE",
+    "LICENSE-AGPL-3.0",
+]
+
+[dependencies]

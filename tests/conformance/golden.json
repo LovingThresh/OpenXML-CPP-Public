@@ -1,0 +1,142 @@
+{
+  "format": "openxml-parts/1",
+  "cases": [
+    {
+      "name": "opaque.docm",
+      "parts": [
+        {
+          "path": "[Content_Types].xml",
+          "sha256": "ab87e0d6b723e491e51b2893506f75cfd67dc6af2256c94de328744403ec02af",
+          "xml": "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.ms-word.document.macroEnabled.main+xml\"/><Override PartName=\"/word/vbaProject.bin\" ContentType=\"application/vnd.ms-office.vbaProject\"/><Override PartName=\"/word/commentsExtensible.xml\" ContentType=\"application/vnd.ms-word.commentsExtensible+xml\"/></Types>"
+        },
+        {
+          "path": "_rels/.rels",
+          "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"
+        },
+        {
+          "path": "word/document.xml",
+          "sha256": "eb8f17165af0b957d51228b9b1a37fedafbc69cedff9494ac79a7c7dd0ad5b42",
+          "xml": "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:f=\"urn:future\" mc:Ignorable=\"f\"><w:body><w:p><f:keep a=\"01\">A&#x42;</f:keep></w:p></w:body></w:document>"
+        },
+        {
+          "path": "word/_rels/document.xml.rels",
+          "sha256": "7aab8139cc76f381bb63ede9f97c83ac6acb07a23e0b368aebbdf896a9686ff0",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.microsoft.com/office/2006/relationships/vbaProject\" Target=\"vbaProject.bin\"/><Relationship Id=\"rId2\" Type=\"http://schemas.microsoft.com/office/2018/08/relationships/commentsExtensible\" Target=\"commentsExtensible.xml\"/><Relationship Id=\"rId3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/pixel.png\"/></Relationships>"
+        },
+        {
+          "path": "word/vbaProject.bin",
+          "sha256": "18770a1b9a8aa72a79653893a74b518d0fec776e174043f6260d234b1414deab",
+          "base64": "0M8R4KGxGuFPcGVuWE1MIG9wYXF1ZSBWQkEgZml4dHVyZQAA"
+        },
+        {
+          "path": "word/media/pixel.png",
+          "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+          "raw_deflate_hex": "eb0cf073e7e592e2626060e0f5f470096260606004610e16060686ad323c4c0c0c0cdc9e2e8e2115b792537ef03330b23232aa4b3c4e63606060f074f57359e794d00400",
+          "raw_sha256": "f02cb582cb1e956a9fc206605651091d0f2f7ff67451bab7548e55f1aa72ad4e"
+        },
+        {
+          "path": "word/commentsExtensible.xml",
+          "sha256": "df18170fd88988ddb553311bbae5c49c3ea823a9f28ff000865a0bb8f1052e7d",
+          "xml": "<w16cex:commentsExtensible xmlns:w16cex=\"http://schemas.microsoft.com/office/word/2018/wordml/cex\"><w16cex:commentExtensible w16cex:durableId=\"00000001\"/></w16cex:commentsExtensible>"
+        }
+      ]
+    },
+    {
+      "name": "strict.docx",
+      "parts": [
+        {
+          "path": "[Content_Types].xml",
+          "sha256": "c1e347b79b45f03c46207293981eb06a3571f91dd6e1c67980a911e671634357",
+          "xml": "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>"
+        },
+        {
+          "path": "_rels/.rels",
+          "sha256": "a66f2f56a90fb81b2565cea7f088eba1d08fa5b0c6b780d1050a8dafdf67e60f",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://purl.oclc.org/ooxml/officeDocument/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>"
+        },
+        {
+          "path": "word/document.xml",
+          "sha256": "e1c76dfb30ac908adf167433f3c19b500b3ee605ff26a50d5925407cec5631be",
+          "xml": "<w:document xmlns:w=\"http://purl.oclc.org/ooxml/wordprocessingml/main\"><w:body><w:p><w:r><w:t>Strict</w:t></w:r></w:p></w:body></w:document>"
+        }
+      ]
+    },
+    {
+      "name": "array.xlsx",
+      "parts": [
+        {
+          "path": "[Content_Types].xml",
+          "sha256": "dd419cbd57711950654c7189bd56108a9eb2e5e630fb8b2e4242371530e5f45f",
+          "xml": "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/metadata.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml\"/></Types>"
+        },
+        {
+          "path": "_rels/.rels",
+          "sha256": "fc5715a86467973c771fed6cf49203ed48734dcbd0f24088be6bbb6e290cd7b5",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>"
+        },
+        {
+          "path": "xl/workbook.xml",
+          "sha256": "640125d94424b35cd7ff93004725e6e71a904e062969aef410770f55124dc476",
+          "xml": "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Data\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>"
+        },
+        {
+          "path": "xl/_rels/workbook.xml.rels",
+          "sha256": "254bef4dc7dcb04334cbb260933c98412b554925ea528afcc4f73d4ef8af9460",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata\" Target=\"metadata.xml\"/></Relationships>"
+        },
+        {
+          "path": "xl/worksheets/sheet1.xml",
+          "sha256": "2df420b299924cd976e6c8cafe46be21d6b850ac9a42f26245b690e778219228",
+          "xml": "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\" cm=\"1\"><f t=\"array\" ref=\"A1:A2\">_xlfn.SEQUENCE(2)</f><v>1</v></c></row></sheetData></worksheet>"
+        },
+        {
+          "path": "xl/metadata.xml",
+          "sha256": "26dfbc2f1423dbb18328cabb16d6a0a1b378a635ce4fd460c471125790e7f32f",
+          "xml": "<metadata xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:xda=\"http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray\"><metadataTypes count=\"1\"><metadataType name=\"XLDAPR\" minSupportedVersion=\"120000\" cellMeta=\"1\"/></metadataTypes><futureMetadata name=\"XLDAPR\" count=\"1\"><bk><extLst><ext uri=\"{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}\"><xda:dynamicArrayProperties fDynamic=\"1\"/></ext></extLst></bk></futureMetadata><cellMetadata count=\"1\"><bk><rc t=\"1\" v=\"0\"/></bk></cellMetadata></metadata>"
+        }
+      ]
+    },
+    {
+      "name": "diagram.pptx",
+      "parts": [
+        {
+          "path": "[Content_Types].xml",
+          "sha256": "72d55e5992060837eedd5b626d85ac0748fd3cb5d54de686c2a78beab6081590",
+          "xml": "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/ppt/presentation.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml\"/><Override PartName=\"/ppt/slides/slide1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.presentationml.slide+xml\"/><Override PartName=\"/ppt/diagrams/data1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.diagramData+xml\"/></Types>"
+        },
+        {
+          "path": "_rels/.rels",
+          "sha256": "2754d98129bad6b2330140680e9d0a064180a224d2df6252e4ef8df3800ee50a",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"ppt/presentation.xml\"/></Relationships>"
+        },
+        {
+          "path": "ppt/presentation.xml",
+          "sha256": "7684ee8fdc7e3d9056a53ee42a7f52694ddaa685d68689772e30e4dcca6417a7",
+          "xml": "<p:presentation xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><p:sldIdLst><p:sldId id=\"256\" r:id=\"rId1\"/></p:sldIdLst></p:presentation>"
+        },
+        {
+          "path": "ppt/_rels/presentation.xml.rels",
+          "sha256": "3369239f8dbd38f94ab13a476f46e249ea454d853d9ef1e9aa10da4e52a25eee",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide\" Target=\"slides/slide1.xml\"/></Relationships>"
+        },
+        {
+          "path": "ppt/slides/slide1.xml",
+          "sha256": "781684387abf28ade1de56a7facfe8d8b9a381d3c8760e9f62f240087c7d4309",
+          "xml": "<p:sld xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><p:cSld><p:spTree/></p:cSld></p:sld>"
+        },
+        {
+          "path": "ppt/slides/_rels/slide1.xml.rels",
+          "sha256": "50530f2f0b5e08c127b6485f83cb15d2d98d610892869682ffe1f26d3ff6d968",
+          "xml": "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData\" Target=\"../diagrams/data1.xml\"/></Relationships>"
+        },
+        {
+          "path": "ppt/diagrams/data1.xml",
+          "sha256": "3df9adb0c12bd82837d077f928032d52b7923ce71d8993124be82eb991f20716",
+          "xml": "<dgm:dataModel xmlns:dgm=\"http://schemas.openxmlformats.org/drawingml/2006/diagram\"><dgm:ptLst><dgm:pt modelId=\"0\" type=\"doc\"/></dgm:ptLst><dgm:cxnLst/></dgm:dataModel>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "producer": "LibreOffice 26.2.1.2 620(Build:2)",
+  "origin": "Repository-owned flat ODF seeds converted by LibreOffice; not SDK-generated OOXML or Microsoft Office certification.",
+  "license": "AGPL-3.0-or-later OR LicenseRef-OpenXML-CPP-Commercial (repository LICENSE)",
+  "cases": [
+    {
+      "file": "baseline.docx",
+      "sha256": "000c3ee22fa211fc04cd13e8e39b469f9cdc3b0430f40efbd8de8dc2fbba4c0d",
+      "source": "seeds/baseline.fodt",
+      "expected_text": [
+        "Document compatibility baseline",
+        "Widgets",
+        "Résumé"
+      ],
+      "expected_pdf_pages": 1
+    },
+    {
+      "file": "baseline.xlsx",
+      "sha256": "acd3e36f2528081e056fd5eaa8465de51fc8874d7b99bf908cdb1fe070e07735",
+      "source": "seeds/baseline.fods",
+      "expected_text": [
+        "Widgets",
+        "Gadgets",
+        "Total"
+      ],
+      "expected_pdf_pages": 1
+    },
+    {
+      "file": "baseline.pptx",
+      "sha256": "6008a5fb18089a3b1216565d0d410274fa95b1dcfffd537a386f0918910b212d",
+      "source": "seeds/baseline.fodp",
+      "expected_text": [
+        "Overview",
+        "Second slide"
+      ],
+      "expected_pdf_pages": 2
+    }
+  ]
+}

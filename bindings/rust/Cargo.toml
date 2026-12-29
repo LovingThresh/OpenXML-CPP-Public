@@ -1,0 +1,10 @@
+[workspace]
+members = ["openxml-sys", "openxml"]
+resolver = "2"
+
+[workspace.package]
+version = "0.4.2"
+edition = "2021"
+rust-version = "1.82"
+authors = ["OpenXML-CPP Contributors"]
+repository = "https://github.com/LovingThresh/OpenXML-CPP-Public"

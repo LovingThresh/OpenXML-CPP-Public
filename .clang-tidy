@@ -1,0 +1,56 @@
+# ==============================================================================
+# OpenXML-CPP clang-tidy 配置
+# ==============================================================================
+# 基于 OpenXML-CPP-Vision.md 第 4.3 节
+# ==============================================================================
+
+---
+Checks: >
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  cppcoreguidelines-*,
+  google-*,
+  hicpp-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -google-build-using-namespace,
+  -readability-identifier-naming,
+  -cppcoreguidelines-avoid-do-while,
+  -hicpp-avoid-goto,
+  -cppcoreguidelines-avoid-goto,
+  -cppcoreguidelines-owning-memory,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -cert-err58-cpp,
+  -fuchsia-statically-constructed-objects,
+  -readability-function-cognitive-complexity,
+  -modernize-use-nodiscard,
+  -readability-simplify-boolean-expr,
+  -misc-non-private-member-variables-in-classes,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -modernize-use-transparent-functors,
+  -modernize-type-traits,
+  -readability-isolate-declaration,
+  -bugprone-exception-escape
+
+WarningsAsErrors: ''
+
+HeaderFilterRegex: '(include/openxml/.*|src/.*|engine/.*|protocol/.*)'
+ImplementationFileExtensions: [ 'cpp' ]
+
+CheckOptions:
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: true
+  - key: misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic
+    value: true
+  - key: cppcoreguidelines-owning-memory.LegacyResourceProducers
+    value: '::std::'
+  - key: cppcoreguidelines-non-private-member-variables-in-classes.IgnorePublicMemberVariables
+    value: true
+---

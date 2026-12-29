@@ -1,0 +1,24 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+if(NOT @OPENXML_BUILD_SHARED@)
+    find_dependency(pugixml CONFIG)
+    find_dependency(EXPAT)
+    find_dependency(ZLIB)
+    if(NOT WIN32 AND NOT EMSCRIPTEN)
+        find_dependency(Threads)
+    endif()
+endif()
+
+set(OpenXML_C_FOUND TRUE)
+set(OpenXML_Fluent_FOUND TRUE)
+if(@OPENXML_BUILD_PROTOCOL@)
+    set(OpenXML_Protocol_FOUND TRUE)
+    if(@OPENXML_BUILD_SHARED@)
+        set(OpenXML_ProtocolC_FOUND TRUE)
+    endif()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/OpenXMLTargets.cmake")
+
+check_required_components(OpenXML)
